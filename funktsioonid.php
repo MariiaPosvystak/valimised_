@@ -7,8 +7,7 @@ function lisapunkt($id) {
     global $connect;
     $paring=$connect->prepare("Update valimised SET punktid=punktid+1 WHERE id=?");
     $paring->bind_param('i',$id);
-    $paring->execute();
-    header("Location:".$_SERVER['PHP_SELF']); //aadressiriba puhastab päring ja jääb faili nimi
+    $paring->execute(); //aadressiriba puhastab päring ja jääb faili nimi
     $connect->close();
 }
 function naitaTabel() {
@@ -23,4 +22,13 @@ function naitaTabel() {
         echo "<td><a href='?lisa1punkt={$id}'> +1 punkt</a></td>";
         echo "</tr>";
     }
+}
+//Uue presidenti lisamine INSERT
+function lisapresident($presidentNimi, $pilt) {
+    global $connect;
+    $paring=$connect->prepare("INSERT INTO valimised(president, pilt, lisamisaeg)
+    VALUES(?,?,NOW())");
+    $paring->bind_param('ss',$presidentNimi, $pilt);
+    $paring->execute();
+    $connect->close();
 }
