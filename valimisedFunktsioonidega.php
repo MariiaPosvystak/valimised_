@@ -12,6 +12,11 @@ if(isset($_REQUEST['lisa1punkt'])){
     header("Location:".$_SERVER['PHP_SELF']);
     exit();
 }
+if(isset($_REQUEST['minus1punkt'])){
+    minuspunkt($_REQUEST['minus1punkt']);
+    header("Location:".$_SERVER['PHP_SELF']);
+    exit();
+}
 //päring  lisapresident funktsiooni otsimiseks
 if(isset($_REQUEST['presidentiNimi']) && !empty($_REQUEST['presidentiNimi'])){
     lisapresident($_REQUEST['presidentiNimi'], $_REQUEST['pilt'], $_REQUEST['punktid']);
@@ -32,6 +37,7 @@ if(isset($_REQUEST['presidentiNimi']) && !empty($_REQUEST['presidentiNimi'])){
         <th>Nimi</th>
         <th>Punktid</th>
         <th>+1 punkt</th>
+        <th>-1 punkt</th>
         <th>Kustuta</th>
     </tr>
     <?php

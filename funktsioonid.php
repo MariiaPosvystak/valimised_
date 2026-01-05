@@ -27,6 +27,7 @@ function naitaTabel() {
         echo "<td>{$president}</td>";
         echo "<td>{$punktid}</td>";
         echo "<td><a href='?lisa1punkt={$id}'> +1 punkt</a></td>";
+        echo "<td><a href='?minus1punkt={$id}'> -1 punkt</a></td>";
         echo "<td><a href='?kustuta={$id}'> kustuta</a></td>";
         echo "</tr>";
     }
