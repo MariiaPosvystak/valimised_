@@ -11,7 +11,7 @@ function lisapunkt($id) {
     header("Location:".$_SERVER['PHP_SELF']); //aadressiriba puhastab päring ja jääb faili nimi
     $connect->close();
 }
-function naitaTabel($id) {
+function naitaTabel() {
     global $connect;
     $paring=$connect->prepare("Select id, president, pilt, punktid, lisamisaeg, kommentaarid  from valimised where avalik=1");
     $paring->bind_result($id,$president, $pilt, $punktid, $lisamisaeg, $kommentaarid);
