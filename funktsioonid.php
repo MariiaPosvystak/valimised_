@@ -12,7 +12,7 @@ function lisapunkt($id) {
 }
 function naitaTabel() {
     global $connect;
-    $paring=$connect->prepare("Select id, president, pilt, punktid, lisamisaeg, kommentaarid  from valimised where avalik=1");
+    $paring=$connect->prepare("Select id, president, pilt, punktid, lisamisaeg, kommentaarid  from valimised where avalik=1 or avalik=0");
     $paring->bind_result($id,$president, $pilt, $punktid, $lisamisaeg, $kommentaarid);
     $paring->execute();
     while($paring->fetch()){
@@ -24,11 +24,11 @@ function naitaTabel() {
     }
 }
 //Uue presidenti lisamine INSERT
-function lisapresident($presidentNimi, $pilt) {
+function lisapresident($presidentNimi, $pilt, $punktid) {
     global $connect;
-    $paring=$connect->prepare("INSERT INTO valimised(president, pilt, lisamisaeg)
-    VALUES(?,?,NOW())");
-    $paring->bind_param('ss',$presidentNimi, $pilt);
+    $paring=$connect->prepare("INSERT INTO valimised(president, pilt, punktid, lisamisaeg)
+    VALUES(?,?,?,NOW()) ");
+    $paring->bind_param('ssi',$presidentNimi, $pilt, $punktid);
     $paring->execute();
     $connect->close();
 }
