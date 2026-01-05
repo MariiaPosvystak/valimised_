@@ -23,6 +23,21 @@ if(isset($_REQUEST['presidentiNimi']) && !empty($_REQUEST['presidentiNimi'])){
     header("Location:".$_SERVER['PHP_SELF']);
     exit();
 }
+if(isset($_REQUEST['uue_komment_id'])){
+    lisapresident($_REQUEST['uue_komment_id']);
+    header("Location:".$_SERVER['PHP_SELF']);
+    exit();
+}
+if(isset($_REQUEST['naita'])){
+    lisapresident($_REQUEST['naita']));
+    header("Location:".$_SERVER['PHP_SELF']);
+    exit();
+}
+if(isset($_REQUEST['peida'])){
+    lisapresident($_REQUEST['peida']));
+    header("Location:".$_SERVER['PHP_SELF']);
+    exit();
+}
 ?>
 <!DOCTYPE html>
 <html lang="et">
@@ -38,10 +53,24 @@ if(isset($_REQUEST['presidentiNimi']) && !empty($_REQUEST['presidentiNimi'])){
         <th>Punktid</th>
         <th>+1 punkt</th>
         <th>-1 punkt</th>
+        <th>Haldus </th>
+        <th>Staatus</th>
+        <th>Kommentaarid</th>
         <th>Kustuta</th>
     </tr>
     <?php
     naitaTabel();
+    ?>
+</table>
+<table>
+    <tr>
+        <th>Nimi</th>
+        <th>Punktid</th>
+        <th>+1 punkt</th>
+        <th>Staatus</th>
+    </tr>
+    <?php
+    naita_peidaTabel();
     ?>
 </table>
 <h2>Lisa oma presidendi</h2>
