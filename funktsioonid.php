@@ -10,6 +10,13 @@ function lisapunkt($id) {
     $paring->execute(); //aadressiriba puhastab päring ja jääb faili nimi
     $connect->close();
 }
+function minuspunkt($id) {
+    global $connect;
+    $paring=$connect->prepare("Update valimised SET punktid=punktid-1 WHERE id=?");
+    $paring->bind_param('i',$id);
+    $paring->execute();
+    $connect->close();
+}
 function naitaTabel() {
     global $connect;
     $paring=$connect->prepare("Select id, president, pilt, punktid, lisamisaeg, kommentaarid  from valimised where avalik=1 or avalik=0");
